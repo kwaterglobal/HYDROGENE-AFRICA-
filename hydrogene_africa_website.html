@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HYDROGENE AFRICA - Empowering Africa's Future Water Leaders</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #002855;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: #002855;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav .logo {
+            color: #00A9A5;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #00A9A5;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 40, 85, 0.7), rgba(0, 169, 165, 0.7)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="waterGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%2300A9A5;stop-opacity:0.3"/><stop offset="100%" style="stop-color:%23002855;stop-opacity:0.5"/></linearGradient></defs><rect fill="url(%23waterGrad)" width="1200" height="600"/><circle cx="200" cy="150" r="80" fill="%2300A9A5" opacity="0.2"/><circle cx="900" cy="400" r="120" fill="%2300A9A5" opacity="0.15"/><path d="M0,300 Q300,250 600,300 T1200,300 L1200,600 L0,600 Z" fill="%23002855" opacity="0.3"/><path d="M0,350 Q300,320 600,350 T1200,350 L1200,600 L0,600 Z" fill="%2300A9A5" opacity="0.2"/></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #FFFFFF;
+            padding: 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .cta-button {
+            background: #27AE60;
+            color: #FFFFFF;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .cta-button:hover {
+            background: #229954;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        /* Sections */
+        .section {
+            padding: 4rem 2rem;
+        }
+
+        .section.turquoise {
+            background: #00A9A5;
+            color: #FFFFFF;
+        }
+
+        .section.white {
+            background: #FFFFFF;
+            color: #002855;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .section p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Focus Areas */
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .focus-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+        }
+
+        .focus-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .focus-card h3 {
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        /* Image Carousel */
+        .carousel {
+            position: relative;
+            max-width: 900px;
+            margin: 3rem auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .carousel-images {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-image {
+            min-width: 100%;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .carousel-image.img1 {
+            background: linear-gradient(rgba(0, 40, 85, 0.3), rgba(0, 169, 165, 0.3)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"><rect fill="%2300A9A5" width="800" height="400"/><circle cx="400" cy="200" r="150" fill="%23002855" opacity="0.3"/><text x="400" y="220" font-size="48" fill="white" text-anchor="middle" font-family="Arial">Youth Leadership</text></svg>');
+        }
+
+        .carousel-image.img2 {
+            background: linear-gradient(rgba(0, 40, 85, 0.3), rgba(0, 169, 165, 0.3)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"><rect fill="%23002855" width="800" height="400"/><path d="M0,200 Q200,150 400,200 T800,200 L800,400 L0,400 Z" fill="%2300A9A5" opacity="0.5"/><text x="400" y="220" font-size="48" fill="white" text-anchor="middle" font-family="Arial">Water Innovation</text></svg>');
+        }
+
+        .carousel-image.img3 {
+            background: linear-gradient(rgba(0, 40, 85, 0.3), rgba(0, 169, 165, 0.3)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"><rect fill="%2327AE60" width="800" height="400"/><circle cx="200" cy="150" r="80" fill="%23002855" opacity="0.2"/><circle cx="600" cy="250" r="100" fill="%2300A9A5" opacity="0.3"/><text x="400" y="220" font-size="48" fill="white" text-anchor="middle" font-family="Arial">Sustainability</text></svg>');
+        }
+
+        .carousel-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .carousel-dot.active {
+            background: #FFFFFF;
+        }
+
+        /* About Page */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .about-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid #00A9A5;
+        }
+
+        .about-card h3 {
+            color: #002855;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Form */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-form {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #002855;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #7F8C8D;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00A9A5;
+        }
+
+        .contact-info {
+            background: #00A9A5;
+            color: #FFFFFF;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item h4 {
+            margin-bottom: 0.5rem;
+            color: #FFFFFF;
+        }
+
+        /* Footer */
+        footer {
+            background: #002855;
+            color: #FFFFFF;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #00A9A5;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #00A9A5;
+            color: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #27AE60;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #7F8C8D;
+        }
+
+        /* Page visibility */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Order Button */
+        .order-section {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #002855, #00A9A5);
+        }
+
+        .order-button {
+            background: #27AE60;
+            color: #FFFFFF;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        .order-button:hover {
+            background: #229954;
+            transform: scale(1.05);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #FFFFFF;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .carousel-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">HYDROGENE AFRICA</div>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <ul id="navMenu">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('about')">About</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Empowering Africa's Future Water Leaders</h1>
+                <p>Join a continent-wide network of young professionals transforming water resource management</p>
+                <button class="cta-button" onclick="showPage('about')">Learn More</button>
+            </div>
+        </section>
+
+        <!-- Welcome Section -->
+        <section class="section white">
+            <div class="container">
+                <h2>Welcome to HYDROGENE</h2>
+                <p>HYDROGENE – Hydro Generation Africa is a youth-driven platform created to empower, educate, and connect young African leaders who are passionate about transforming water resource management through innovation, sustainability, and inclusive leadership.</p>
+                <p>Rooted in the belief that Africa's water future lies in the hands of its emerging generation, HYDROGENE aims to build a continent-wide network of young professionals, researchers, entrepreneurs, and advocates working collaboratively to address the continent's most pressing water challenges.</p>
+            </div>
+        </section>
+
+        <!-- Image Carousel -->
+        <section class="section turquoise">
+            <div class="container">
+                <h2>Our Impact</h2>
+                <div class="carousel">
+                    <div class="carousel-images" id="carouselImages">
+                        <div class="carousel-image img1"></div>
+                        <div class="carousel-image img2"></div>
+                        <div class="carousel-image img3"></div>
+                    </div>
+                    <div class="carousel-controls">
+                        <span class="carousel-dot active" onclick="goToSlide(0)"></span>
+                        <span class="carousel-dot" onclick="goToSlide(1)"></span>
+                        <span class="carousel-dot" onclick="goToSlide(2)"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Focus Areas -->
+        <section class="section white">
+            <div class="container">
+                <h2>What We Focus On</h2>
+                <div class="focus-grid">
+                    <div class="focus-card" style="background: #00A9A5;">
+                        <h3>Capacity Building</h3>
+                        <p>Mentorship and training for youth in water and climate-related fields</p>
+                    </div>
+                    <div class="focus-card" style="background: #002855;">
+                        <h3>Sustainable Practices</h3>
+                        <p>Promoting nature-based solutions and sustainable water management</p>
+                    </div>
+                    <div class="focus-card" style="background: #27AE60;">
+                        <h3>Innovation</h3>
+                        <p>Fostering water technology, governance, and access innovations</p>
+                    </div>
+                    <div class="focus-card" style="background: #00A9A5;">
+                        <h3>Youth Engagement</h3>
+                        <p>Facilitating participation in policy, research, and community action</p>
+                    </div>
+                    <div class="focus-card" style="background: #002855;">
+                        <h3>Global Connections</h3>
+                        <p>Linking African youth to worldwide water dialogues and leadership</p>
+                    </div>
+                    <div class="focus-card" style="background: #27AE60;">
+                        <h3>Circular Economy</h3>
+                        <p>Driving sustainable impact in WASH and climate resilience</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Section -->
+        <section class="order-section">
+            <div class="container">
+                <h2 style="color: #FFFFFF; margin-bottom: 1rem;">Join the Movement</h2>
+                <p style="color: #FFFFFF; margin-bottom: 2rem;">Become part of Africa's water leadership revolution</p>
+                <button class="order-button" onclick="showPage('contact')">Get Started</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <section class="section white" style="padding-top: 6rem;">
+            <div class="container">
+                <h2>About HYDROGENE</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 3rem;">Cultivating a strong, united generation of Hydro Leaders—a movement of empowered voices driving sustainable impact across Africa and globally.</p>
+                
+                <div class="about-content">
+                    <div class="about-card">
+                        <h3>Our Story</h3>
+                        <p>HYDROGENE was born from the vision that Africa's water future lies in the hands of its emerging generation. We recognized the need for a platform that brings together young African leaders passionate about water resource management.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>Our Mission</h3>
+                        <p>To empower, educate, and connect young African leaders who are transforming water resource management through innovation, sustainability, and inclusive leadership across the continent.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>Our Vision</h3>
+                        <p>A water-secure Africa led by a strong network of empowered young professionals driving sustainable impact in WASH, climate resilience, and integrated water resource management.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section turquoise">
+            <div class="container">
+                <h2>Who We Serve</h2>
+                <p style="font-size: 1.1rem;">Whether you're a student, professional, changemaker, or community advocate, HYDROGENE is your space to learn, lead, and co-create a water-secure future for Africa.</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                    <div style="text-align: center;">
+                        <h3 style="margin-bottom: 0.5rem;">Students</h3>
+                        <p>Building tomorrow's water leaders today</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <h3 style="margin-bottom: 0.5rem;">Professionals</h3>
+                        <p>Advancing careers in water management</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <h3 style="margin-bottom: 0.5rem;">Changemakers</h3>
+                        <p>Innovating for sustainable solutions</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <h3 style="margin-bottom: 0.5rem;">Advocates</h3>
+                        <p>Amplifying community voices</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <section class="section white" style="padding-top: 6rem;">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <p>Join us in building Africa's water-secure future. Reach out to learn more about HYDROGENE and how you can get involved.</p>
+                
+                <div class="contact-container">
+                    <div class="contact-form">
+                        <h3 style="color: #002855; margin-bottom: 1.5rem;">Send Us a Message</h3>
+                        <form onsubmit="handleSubmit(event)">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="cta-button" style="width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        
+                        <div class="info-item">
+                            <h4>📍 Location</h4>
+                            <p>Pan-African Network<br>Headquarters: Multiple Locations Across Africa</p>
+                        </div>
+
+                        <div class="info-item">
+                            <h4>⏰ Working Hours</h4>
+                            <p>Monday - Friday: 9:00 AM - 5:00 PM (EAT)<br>
+                            Saturday: 10:00 AM - 2:00 PM<br>
+                            Sunday: Closed</p>
+                        </div>
+
+                        <div class="info-item">
+                            <h4>📧 Email</h4>
+                            <p>info@hydrogeneafrica.org</p>
+                        </div>
+
+                        <div class="info-item">
+                            <h4>📱 Phone</h4>
+                            <p>+254 XXX XXX XXX</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>HYDROGENE AFRICA</h3>
+                <p>Empowering Africa's future water leaders through innovation, sustainability, and inclusive leadership.</p>
+                <div class="social-links">
+                    <a href="#" title="Facebook">f</a>
+                    <a href="#" title="Twitter">𝕏</a>
+                    <a href="#" title="LinkedIn">in</a>
+                    <a href="#" title="Instagram">📷</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="#" onclick="showPage('home')" style="color: #FFFFFF; text-decoration: none;">Home</a></p>
+                <p><a href="#" onclick="showPage('about')" style="color: #FFFFFF; text-decoration: none;">About Us</a></p>
+                <p><a href="#" onclick="showPage('contact')" style="color: #FFFFFF; text-decoration: none;">Contact</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Focus Areas</h3>
+                <p>Capacity Building</p>
+                <p>Water Innovation</p>
+                <p>Youth Engagement</p>
+                <p>Policy & Research</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 HYDROGENE AFRICA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageName).classList.add('active');
+            window.scrollTo(0, 0);
+            
+            // Close mobile menu if open
+            document.getElementById('navMenu').classList.remove('active');
+        }
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Carousel Functionality
+        let currentSlide = 0;
+        const totalSlides = 3;
+
+        function goToSlide(index) {
+            currentSlide = index;
+            const carousel = document.getElementById('carouselImages');
+            carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            const dots = document.querySelectorAll('.carousel-dot');
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        // Auto-advance carousel
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            goToSlide(currentSlide);
+        }, 5000);
+
+        // Form Submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
